@@ -1,5 +1,5 @@
 /* ============================================================
-   PORTFOLIO JS – Alex Morgan
+   PORTFOLIO JS – Vishal Tiwari
 ============================================================ */
 
 // ── UTILITIES ─────────────────────────────────────────────
@@ -118,39 +118,37 @@ function initTyped() {
   const el    = qs('#typed');
   if (!el) return;
   const words = [
-    'web apps.',
-    'experiences.',
-    'APIs.',
-    'UIs.',
-    'solutions.',
-    'the future.',
+    'full-stack apps.',
+    'REST APIs.',
+    'AI solutions.',
+    'real-time apps.',
+    'web experiences.',
+    'clean code.',
   ];
   let wi = 0, ci = 0, deleting = false;
 
   function type() {
-    const word   = words[wi];
-    const delay  = deleting ? 60 : 110;
-    const endDelay = deleting ? 0 : 2000;
+    const word = words[wi];
+    let timeout = deleting ? 60 : 120; // 60ms delete, 120ms type
 
-    if (!deleting && ci <= word.length) {
-      el.textContent = word.slice(0, ci++);
-      setTimeout(type, ci > word.length ? endDelay : delay);
-    } else if (deleting && ci >= 0) {
-      el.textContent = word.slice(0, ci--);
-      if (ci < 0) {
-        deleting = false;
-        wi = (wi + 1) % words.length;
-        ci = 0;
-        setTimeout(type, 400);
-      } else {
-        setTimeout(type, delay);
-      }
+    if (deleting) {
+      ci--;
+    } else {
+      ci++;
     }
 
-    if (!deleting && ci > word.length) {
+    el.textContent = word.slice(0, ci);
+
+    if (!deleting && ci === word.length) {
+      timeout = 3000; // Pause at the end of the word for 3 seconds
       deleting = true;
-      setTimeout(type, endDelay);
+    } else if (deleting && ci === 0) {
+      timeout = 800; // Pause before typing the next word
+      deleting = false;
+      wi = (wi + 1) % words.length;
     }
+
+    setTimeout(type, timeout);
   }
   type();
 }
